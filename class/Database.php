@@ -22,6 +22,16 @@ class Database {
      */
     public function createDatabase() {
         // TODO: Implementar CREATE DATABASE IF NOT EXISTS dam_llibres
+        
+        try {
+            $conexion = self::getConnection();
+            $sql = "CREATE DATABASE IF NOT EXISTS " . _DB_NAME_ . " DEFAULT CHARACTER SET latin1 COLLATE latin1_swedish_ci; USE " . _DB_NAME_ . ";";
+            $conexion->exec($sql);
+            echo "Database created successfully";
+        } catch (PDOException $e) {
+            echo "Error creating database: " . $e->getMessage();
+        }
+
     }
 
     /**
@@ -29,6 +39,21 @@ class Database {
      */
     public function createDatatable() {
         // TODO: Implementar CREATE TABLE IF NOT EXISTS llibres amb estructura adient
+        try {
+            $conexion = self::getConnection();
+            $sql = "DROP TABLE IF EXISTS `llibres`;
+                CREATE TABLE IF NOT EXISTS `llibres` (
+                `isbn` char(13) NOT NULL,
+                `author` char(50) DEFAULT NULL,
+                `title` char(100) DEFAULT NULL,
+                `price` float(4,2) DEFAULT NULL,
+                PRIMARY KEY (`isbn`)
+                );";
+            $conexion->exec($sql);
+            echo "Table created successfully";
+        } catch (PDOException $e) {
+            echo "Error creating table: " . $e->getMessage();
+        }
     }
 
     /**
