@@ -4,6 +4,7 @@ include_once("partials/navbar.php");
 require_once("class/Database.php");
 
 $db = new Database();
+var_dump($db);
 $message = '';
 $databaseDisabled = false;
 $tableDisabled = false;
